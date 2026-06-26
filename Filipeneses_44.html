@@ -1,0 +1,1859 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="format-detection" content="telephone=no">
+<meta name="theme-color" content="#8B4513">
+<title>La Epístola a los Filipenses - Estudio Avanzado</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html { -webkit-text-size-adjust: 100%; -ms-text-size-adjust: 100%; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+    background: #f5f5f0;
+    color: #2c2c2c;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: hidden;
+    padding-top: env(safe-area-inset-top);
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+  .header {
+    background: linear-gradient(135deg, #8B4513 0%, #654321 100%);
+    color: #fff;
+    padding: calc(20px + env(safe-area-inset-top)) 20px 20px;
+    text-align: center;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+  }
+  .header h1 { font-size: 2.2em; margin-bottom: 5px; word-wrap: break-word; }
+  .header p { font-style: italic; opacity: 0.9; }
+  .nav {
+    background: #3e2723;
+    padding: 12px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.4);
+    -webkit-overflow-scrolling: touch;
+  }
+  .nav a {
+    color: #fff;
+    text-decoration: none;
+    padding: 10px 14px;
+    border-radius: 6px;
+    transition: all 0.3s;
+    font-size: 0.9em;
+    cursor: pointer;
+    -webkit-user-select: none;
+    user-select: none;
+    min-height: 44px;
+    display: flex;
+    align-items: center;
+  }
+  .nav a:hover, .nav a:active { background: #8B4513; transform: translateY(-2px); }
+  .container { max-width: 1200px; margin: 30px auto; padding: 0 20px; }
+  .card {
+    background: #fff;
+    border-radius: 12px;
+    padding: 25px;
+    margin-bottom: 25px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+    border-left: 5px solid #8B4513;
+    -webkit-overflow-scrolling: touch;
+  }
+  .card h2 { color: #654321; margin-bottom: 15px; border-bottom: 2px solid #D2B48C; padding-bottom: 8px; word-wrap: break-word; }
+  .card h3 { color: #8B4513; margin: 15px 0 10px; word-wrap: break-word; }
+  .info-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 15px; margin: 20px 0; }
+  .info-box { background: #f9f3e8; padding: 15px; border-radius: 8px; border: 1px solid #D2B48C; word-wrap: break-word; }
+  .info-box strong { color: #654321; }
+  .bible-text {
+    background: #fafafa;
+    padding: 20px;
+    border-radius: 8px;
+    font-family: Georgia, serif;
+    font-size: 1.05em;
+    border-left: 4px solid #8B4513;
+    margin: 15px 0;
+    -webkit-overflow-scrolling: touch;
+    overflow-y: auto;
+    max-height: 600px;
+  }
+  .bible-text .verse-num { color: #8B4513; font-weight: bold; font-size: 0.8em; vertical-align: super; }
+  .map-container { background: #fff; padding: 20px; border-radius: 12px; margin: 20px 0; box-shadow: 0 4px 15px rgba(0,0,0,0.1); }
+  .map-container img { width: 100%; max-width: 100%; height: auto; border-radius: 8px; border: 2px solid #D2B48C; display: block; }
+  .map-legend { background: #f9f3e8; padding: 15px; border-radius: 8px; margin-top: 15px; }
+  .map-legend h4 { color: #654321; margin-bottom: 10px; }
+  .legend-item { display: flex; align-items: center; margin: 5px 0; }
+  .legend-color { width: 30px; height: 4px; margin-right: 10px; flex-shrink: 0; }
+  .legend-color.red { background: #d32f2f; }
+  .legend-color.yellow { background: #fbc02d; }
+  .legend-color.green { background: #388e3c; border-top: 2px dashed #388e3c; height: 0; }
+  .legend-color.blue { background: #1976d2; border-top: 2px dashed #1976d2; height: 0; }
+  .tabs { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 20px; border-bottom: 2px solid #D2B48C; }
+  .tab {
+    padding: 10px 16px;
+    background: #f9f3e8;
+    cursor: pointer;
+    border-radius: 8px 8px 0 0;
+    transition: all 0.3s;
+    min-height: 44px;
+    display: flex;
+    align-items: center;
+    -webkit-user-select: none;
+    user-select: none;
+  }
+  .tab.active { background: #8B4513; color: #fff; }
+  .tab-content { display: none; }
+  .tab-content.active { display: block; }
+  .quiz { background: #fff8e1; padding: 20px; border-radius: 8px; margin: 15px 0; }
+  .quiz-question { margin-bottom: 15px; padding: 10px; background: #fff; border-radius: 6px; }
+  .quiz-options label {
+    display: block;
+    padding: 10px;
+    margin: 5px 0;
+    cursor: pointer;
+    border-radius: 4px;
+    min-height: 44px;
+    display: flex;
+    align-items: center;
+  }
+  .quiz-options label:hover { background: #f9f3e8; }
+  .btn {
+    background: #8B4513;
+    color: #fff;
+    padding: 12px 20px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all 0.3s;
+    min-height: 44px;
+    font-size: 1em;
+    -webkit-appearance: none;
+    appearance: none;
+  }
+  .btn:hover, .btn:active { background: #654321; }
+  .greek { font-family: 'Times New Roman', serif; font-style: italic; color: #654321; word-break: break-all; }
+  .footer {
+    background: #3e2723;
+    color: #fff;
+    text-align: center;
+    padding: 20px;
+    margin-top: 40px;
+    padding-bottom: calc(20px + env(safe-area-inset-bottom));
+  }
+  .timeline { position: relative; padding-left: 30px; margin: 20px 0; }
+  .timeline::before { content: ''; position: absolute; left: 10px; top: 0; bottom: 0; width: 3px; background: #D2B48C; }
+  .timeline-item { position: relative; margin-bottom: 15px; padding: 10px; background: #f9f3e8; border-radius: 8px; }
+  .timeline-item::before { content: ''; position: absolute; left: -25px; top: 15px; width: 12px; height: 12px; border-radius: 50%; background: #8B4513; }
+  .notes-area {
+    width: 100%;
+    min-height: 200px;
+    padding: 15px;
+    border: 2px solid #D2B48C;
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 16px;
+    resize: vertical;
+    -webkit-appearance: none;
+  }
+  .bibliography { background: #f9f3e8; padding: 20px; border-radius: 8px; }
+  .bibliography li { margin-bottom: 8px; word-wrap: break-word; }
+  
+  /* File Manager Styles */
+  .file-manager { background: linear-gradient(135deg, #f9f3e8 0%, #fff8e1 100%); padding: 20px; border-radius: 12px; margin: 20px 0; border: 2px dashed #D2B48C; }
+  .file-manager h4 { color: #654321; margin-bottom: 15px; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .file-upload-area { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 15px; }
+  .file-upload-btn {
+    background: #2e7d32;
+    color: #fff;
+    padding: 12px 16px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 0.9em;
+    transition: all 0.3s;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    min-height: 44px;
+    -webkit-appearance: none;
+    appearance: none;
+  }
+  .file-upload-btn:hover, .file-upload-btn:active { background: #1b5e20; transform: translateY(-2px); }
+  .file-upload-btn.pdf { background: #d32f2f; }
+  .file-upload-btn.pdf:hover, .file-upload-btn.pdf:active { background: #b71c1c; }
+  .file-upload-btn.image { background: #1976d2; }
+  .file-upload-btn.image:hover, .file-upload-btn.image:active { background: #0d47a1; }
+  .file-upload-btn.audio { background: #7b1fa2; }
+  .file-upload-btn.audio:hover, .file-upload-btn.audio:active { background: #4a148c; }
+  .file-upload-btn.video { background: #ef6c00; }
+  .file-upload-btn.video:hover, .file-upload-btn.video:active { background: #e65100; }
+  .file-upload-btn.link { background: #00796b; }
+  .file-upload-btn.link:hover, .file-upload-btn.link:active { background: #004d40; }
+  .file-upload-btn.edit { background: #f57c00; }
+  .file-upload-btn.edit:hover, .file-upload-btn.edit:active { background: #e65100; }
+  
+  .file-list { background: #fff; padding: 15px; border-radius: 8px; margin-top: 15px; min-height: 80px; }
+  .file-list-header { color: #654321; margin-bottom: 10px; font-weight: bold; }
+  .file-item {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px;
+    background: #f9f3e8;
+    margin: 8px 0;
+    border-radius: 8px;
+    border: 1px solid #D2B48C;
+    transition: all 0.3s;
+    gap: 8px;
+  }
+  .file-item:hover, .file-item:active { background: #fff3e0; }
+  .file-item-info { flex: 1; display: flex; align-items: center; gap: 12px; min-width: 0; }
+  .file-icon { font-size: 1.8em; flex-shrink: 0; }
+  .file-icon.pdf { color: #d32f2f; }
+  .file-icon.image { color: #1976d2; }
+  .file-icon.audio { color: #7b1fa2; }
+  .file-icon.video { color: #ef6c00; }
+  .file-icon.link { color: #00796b; }
+  .file-details { min-width: 0; flex: 1; }
+  .file-name { font-weight: 600; color: #654321; word-break: break-word; }
+  .file-meta { font-size: 0.85em; color: #888; word-break: break-all; }
+  .file-actions { display: flex; gap: 6px; flex-wrap: wrap; }
+  .file-btn {
+    padding: 8px 12px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 0.85em;
+    transition: all 0.2s;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    min-height: 44px;
+    -webkit-appearance: none;
+    appearance: none;
+  }
+  .file-btn-view { background: #1976d2; color: #fff; }
+  .file-btn-view:hover, .file-btn-view:active { background: #1565c0; }
+  .file-btn-download { background: #388e3c; color: #fff; }
+  .file-btn-download:hover, .file-btn-download:active { background: #2e7d32; }
+  .file-btn-edit { background: #f57c00; color: #fff; }
+  .file-btn-edit:hover, .file-btn-edit:active { background: #e65100; }
+  .file-btn-delete { background: #d32f2f; color: #fff; }
+  .file-btn-delete:hover, .file-btn-delete:active { background: #c62828; }
+  .no-files { text-align: center; padding: 20px; color: #999; font-style: italic; }
+  
+  /* Modal Styles */
+  .modal-overlay {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.9);
+    z-index: 1000;
+    justify-content: center;
+    align-items: center;
+    padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+  .modal-overlay.active { display: flex; }
+  .modal-content {
+    background: #fff;
+    width: 95%;
+    max-width: 1200px;
+    max-height: 90vh;
+    border-radius: 12px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    margin: 20px;
+  }
+  .modal-header {
+    background: linear-gradient(135deg, #8B4513 0%, #654321 100%);
+    color: #fff;
+    padding: 15px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-shrink: 0;
+  }
+  .modal-header h3 { margin: 0; font-size: 1.1em; word-wrap: break-word; flex: 1; }
+  .modal-close {
+    background: #d32f2f;
+    color: #fff;
+    border: none;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    cursor: pointer;
+    font-size: 1.2em;
+    transition: all 0.3s;
+    flex-shrink: 0;
+    -webkit-appearance: none;
+    appearance: none;
+  }
+  .modal-close:hover, .modal-close:active { background: #b71c1c; }
+  .modal-body {
+    padding: 20px;
+    overflow-y: auto;
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    -webkit-overflow-scrolling: touch;
+  }
+  .modal-body iframe { width: 100%; height: 70vh; border: none; }
+  .modal-body object { width: 100%; height: 70vh; }
+  .modal-body img { max-width: 100%; max-height: 80vh; border-radius: 8px; }
+  .modal-body video { max-width: 100%; max-height: 80vh; border-radius: 8px; background: #000; }
+  .modal-body audio { width: 100%; }
+  
+  /* Form Modal */
+  .form-modal {
+    background: #fff;
+    width: 90%;
+    max-width: 500px;
+    border-radius: 12px;
+    padding: 25px;
+    margin: 20px;
+  }
+  .form-modal h3 { color: #654321; margin-bottom: 15px; }
+  .form-group { margin-bottom: 15px; }
+  .form-group label { display: block; margin-bottom: 5px; font-weight: bold; color: #654321; }
+  .form-group input, .form-group textarea, .form-group select {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #D2B48C;
+    border-radius: 6px;
+    font-size: 16px;
+    -webkit-appearance: none;
+    appearance: none;
+    box-sizing: border-box;
+  }
+  .form-group textarea { min-height: 80px; resize: vertical; font-family: inherit; }
+  .form-actions { display: flex; gap: 10px; justify-content: flex-end; margin-top: 20px; flex-wrap: wrap; }
+  .form-actions .btn { padding: 12px 20px; }
+  .btn-cancel { background: #757575 !important; }
+  .btn-cancel:hover, .btn-cancel:active { background: #616161 !important; }
+  .btn-confirm { background: #d32f2f !important; }
+  .btn-confirm:hover, .btn-confirm:active { background: #b71c1c !important; }
+  
+  /* Storage Info */
+  .storage-info { background: #fff3cd; padding: 12px; border-radius: 8px; margin-top: 15px; font-size: 0.9em; border-left: 4px solid #fbc02d; }
+  .storage-bar { width: 100%; height: 8px; background: #e0d5c1; border-radius: 4px; margin-top: 8px; overflow: hidden; }
+  .storage-fill { height: 100%; background: linear-gradient(90deg, #2e7d32, #fbc02d, #d32f2f); transition: width 0.3s; }
+  
+  /* iOS specific fixes */
+  input[type="file"] {
+    -webkit-appearance: none;
+    appearance: none;
+  }
+  select {
+    -webkit-appearance: none;
+    appearance: none;
+    background-image: url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%23654321' d='M6 9L1 4h10z'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 12px center;
+    padding-right: 32px;
+  }
+  
+  /* Responsive */
+  @media (max-width: 768px) {
+    .header h1 { font-size: 1.5em; }
+    .nav { gap: 5px; padding: 8px; }
+    .nav a { padding: 8px 10px; font-size: 0.8em; min-height: 40px; }
+    .container { padding: 0 12px; margin: 15px auto; }
+    .card { padding: 15px; }
+    .file-item { flex-direction: column; align-items: flex-start; }
+    .file-actions { width: 100%; justify-content: flex-end; }
+    .modal-content { width: 100%; max-height: 100vh; border-radius: 0; margin: 0; }
+    .modal-body iframe, .modal-body object { height: 60vh; }
+    .info-grid { grid-template-columns: 1fr; }
+    .bible-text { max-height: 500px; font-size: 1em; }
+  }
+  
+  @media (max-width: 375px) {
+    .header h1 { font-size: 1.3em; }
+    .nav a { padding: 6px 8px; font-size: 0.75em; }
+  }
+  
+  /* iPad landscape */
+  @media (min-width: 768px) and (max-width: 1024px) {
+    .nav a { padding: 8px 12px; font-size: 0.85em; }
+  }
+  
+  /* Prevent iOS zoom on input focus */
+  @media screen and (max-width: 767px) {
+    input[type="text"], input[type="url"], input[type="email"], input[type="number"], textarea, select {
+      font-size: 16px !important;
+    }
+  }
+  
+  /* Scrollbar styling */
+  ::-webkit-scrollbar { width: 8px; height: 8px; }
+  ::-webkit-scrollbar-track { background: #f1f1f1; }
+  ::-webkit-scrollbar-thumb { background: #8B4513; border-radius: 4px; }
+  ::-webkit-scrollbar-thumb:hover { background: #654321; }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <h1>✝ La Epístola a los Filipenses</h1>
+  <p>Manual completo para estudiantes avanzados</p>
+</div>
+
+<nav class="nav" id="mainNav">
+  <a href="#carta">📜 Carta</a>
+  <a href="#lectura">📖 Lectura</a>
+  <a href="#mapa-mental">🧠 Mapa Mental</a>
+  <a href="#contexto">🏛️ Contexto</a>
+  <a href="#ubicacion"> Ubicación</a>
+  <a href="#mapa-zona">🗺️ Mapa</a>
+  <a href="#teologico"> Teología</a>
+  <a href="#exegesis">🔍 Exégesis</a>
+  <a href="#material">🎓 Material</a>
+  <a href="#pdf-docs">📄 PDFs</a>
+  <a href="#cuestionarios">✍️ Cuestionarios</a>
+  <a href="#notas">📝 Notas</a>
+  <a href="#bibliografia">📚 Biblio</a>
+</nav>
+
+<div class="container">
+
+  <!-- CARTA -->
+  <section id="carta" class="card">
+    <h2>✝ La Epístola a los Filipenses</h2>
+    <p><strong>Manual completo para estudiantes avanzados</strong></p>
+    <p>Análisis exegético, teológico, ministerial y recursos didácticos de la "Carta del Gozo". Una epístola escrita por el apóstol Pablo desde la prisión de Roma (aprox. 62 d.C.) a la iglesia que él mismo fundó en la colonia romana de Filipos, durante su segundo viaje misionero (Hechos 16).</p>
+    
+    <div class="info-grid">
+      <div class="info-box">
+        <strong> Autor</strong><br>
+        Pablo y Timoteo, escribiendo desde la prisión romana, posiblemente bajo custodia de la Guardia Pretoriana.
+      </div>
+      <div class="info-box">
+        <strong>📅 Fecha</strong><br>
+        Aproximadamente 62 d.C., durante el primer encarcelamiento romano de Pablo.
+      </div>
+      <div class="info-box">
+        <strong>🎯 Tema Central</strong><br>
+        El gozo en Cristo y la unidad de la iglesia bajo el ejemplo de la humildad del Mesías.
+      </div>
+    </div>
+
+    <h3> Propósito de la Carta</h3>
+    <p>Según Samuel Pérez Millos, Pablo redacta esta epístola por cuatro razones explícitas:</p>
+    <ol>
+      <li><strong>Expresar Gratitud:</strong> Agradecer la ofrenda financiera traída por Epafrodito.</li>
+      <li><strong>Recomendar a Epafrodito:</strong> Explicar el retraso en su retorno tras su grave enfermedad.</li>
+      <li><strong>Advertir contra Falsos Maestros:</strong> Exhortar contra los maestros legalistas "mutiladores de la gracia".</li>
+      <li><strong>Exhortar a la Unidad:</strong> Urgir la unidad encarnada en la mente de Cristo (<span class="greek">τὸ αὐτ φρονεῖν</span>).</li>
+    </ol>
+
+    <div class="file-manager">
+      <h4> Archivos y Links de esta sección</h4>
+      <div class="file-upload-area">
+        <button class="file-upload-btn pdf" onclick="triggerFileUpload('carta', 'pdf')"> PDF</button>
+        <button class="file-upload-btn image" onclick="triggerFileUpload('carta', 'image')">🖼️ Imagen</button>
+        <button class="file-upload-btn audio" onclick="triggerFileUpload('carta', 'audio')">🎵 Audio</button>
+        <button class="file-upload-btn video" onclick="triggerFileUpload('carta', 'video')">🎥 Video</button>
+        <button class="file-upload-btn link" onclick="openLinkForm('carta')"> Link</button>
+      </div>
+      <input type="file" id="fileInput-carta" style="display: none;" onchange="handleFileSelect('carta', event)" accept="*/*">
+      <div class="file-list" id="fileList-carta">
+        <div class="file-list-header">📋 Archivos y Links cargados:</div>
+        <div class="no-files">No hay archivos ni links cargados en esta sección</div>
+      </div>
+      <div class="storage-info">
+        💾 Almacenamiento usado: <span id="storage-carta">0 KB</span>
+        <div class="storage-bar"><div class="storage-fill" id="storageBar-carta" style="width: 0%"></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- LECTURA -->
+  <section id="lectura" class="card">
+    <h2>📖 Lectura de la Epístola</h2>
+    
+    <div class="tabs">
+      <div class="tab active" onclick="showTab('cap1', this)">Capítulo 1</div>
+      <div class="tab" onclick="showTab('cap2', this)">Capítulo 2</div>
+      <div class="tab" onclick="showTab('cap3', this)">Capítulo 3</div>
+      <div class="tab" onclick="showTab('cap4', this)">Capítulo 4</div>
+    </div>
+
+    <div id="cap1" class="tab-content active">
+      <h3>Filipenses Capítulo 1 - Reina Valera 1960</h3>
+      <div class="bible-text">
+        <p><span class="verse-num">1</span> Pablo y Timoteo, siervos de Jesucristo, a todos los santos en Cristo Jesús que están en Filipos, con los obispos y diáconos:</p>
+        <p><span class="verse-num">2</span> Gracia y paz a vosotros, de Dios nuestro Padre y del Señor Jesucristo.</p>
+        <p><span class="verse-num">3</span> Doy gracias a mi Dios siempre que me acuerdo de vosotros,</p>
+        <p><span class="verse-num">4</span> siempre en todas mis oraciones rogando con gozo por todos vosotros,</p>
+        <p><span class="verse-num">5</span> por vuestra comunión en el evangelio, desde el primer día hasta ahora;</p>
+        <p><span class="verse-num">6</span> estando persuadido de esto, que el que comenzó en vosotros la buena obra, la perfeccionará hasta el día de Jesucristo;</p>
+        <p><span class="verse-num">7</span> como me es justo sentir esto de todos vosotros, por cuanto os tengo en el corazón; y en mis prisiones, y en la defensa y confirmación del evangelio, todos vosotros sois participantes conmigo de la gracia.</p>
+        <p><span class="verse-num">8</span> Porque Dios me es testigo de cómo os amo a todos vosotros con el entrañable amor de Jesucristo.</p>
+        <p><span class="verse-num">9</span> Y esto pido en oración, que vuestro amor abunde aún más y más en ciencia y en todo conocimiento,</p>
+        <p><span class="verse-num">10</span> para que aprobéis lo mejor, a fin de que seáis sinceros e irreprensibles para el día de Cristo,</p>
+        <p><span class="verse-num">11</span> llenos de frutos de justicia que son por medio de Jesucristo, para gloria y alabanza de Dios.</p>
+        <p><span class="verse-num">12</span> Quiero que sepáis, hermanos, que las cosas que me han sucedido, han redundado más bien para el progreso del evangelio,</p>
+        <p><span class="verse-num">13</span> de tal manera que mis prisiones se han hecho patentes en Cristo en todo el pretorio y a todos los demás,</p>
+        <p><span class="verse-num">14</span> y que la mayoría de los hermanos, cobrando ánimo en el Señor con mis prisiones, se atreven mucho más a hablar la palabra sin temor.</p>
+        <p><span class="verse-num">15</span> Algunos, a la verdad, predican a Cristo por envidia y contienda; pero otros de buena voluntad.</p>
+        <p><span class="verse-num">16</span> Los unos anuncian a Cristo por contención, no sinceramente, pensando añadir aflicción a mis prisiones;</p>
+        <p><span class="verse-num">17</span> pero los otros por amor, sabiendo que estoy puesto para la defensa del evangelio.</p>
+        <p><span class="verse-num">18</span> ¿Qué, pues? Que no obstante, de todas maneras, o por pretexto o por verdad, Cristo es anunciado; y en esto me gozo, y me gozaré aún.</p>
+        <p><span class="verse-num">19</span> Porque sé que por vuestra oración y la suministración del Espíritu de Jesucristo, esto resultará en mi liberación,</p>
+        <p><span class="verse-num">20</span> conforme a mi anhelo y esperanza de que en nada seré avergonzado; antes bien con toda confianza, como siempre, ahora también será magnificado Cristo en mi cuerpo, o por vida o por muerte.</p>
+        <p><span class="verse-num">21</span> Porque para mí el vivir es Cristo, y el morir es ganancia.</p>
+        <p><span class="verse-num">22</span> Mas si el vivir en la carne resulta para mí en beneficio de la obra, no sé entonces qué escoger.</p>
+        <p><span class="verse-num">23</span> Porque de ambas cosas estoy puesto en estrecho, teniendo deseo de partir y estar con Cristo, lo cual es muchísimo mejor;</p>
+        <p><span class="verse-num">24</span> pero quedar en la carne es más necesario por causa de vosotros.</p>
+        <p><span class="verse-num">25</span> Y confiado en esto, sé que quedaré, que aún permaneceré con todos vosotros, para vuestro provecho y gozo de la fe,</p>
+        <p><span class="verse-num">26</span> para que abunde vuestra gloria de mí en Cristo Jesús por mi presencia otra vez entre vosotros.</p>
+        <p><span class="verse-num">27</span> Solamente que os comportéis como es digno del evangelio de Cristo, para que o sea que vaya a veros, o que esté ausente, oiga de vosotros que estáis firmes en un mismo espíritu, unánimes luchando juntamente por la fe del evangelio,</p>
+        <p><span class="verse-num">28</span> y en nada intimidados por los que se oponen, que para ellos ciertamente es indicio de perdición, mas para vosotros de salvación; y esto de Dios.</p>
+        <p><span class="verse-num">29</span> Porque a vosotros os es concedido a causa de Cristo, no sólo que creáis en él, sino también que padezcáis por él,</p>
+        <p><span class="verse-num">30</span> teniendo el mismo conflicto que habéis visto en mí, y ahora oís que hay en mí.</p>
+      </div>
+    </div>
+
+    <div id="cap2" class="tab-content">
+      <h3>Filipenses Capítulo 2 - Reina Valera 1960</h3>
+      <div class="bible-text">
+        <p><span class="verse-num">1</span> Por tanto, si hay alguna consolación en Cristo, si algún consuelo de amor, si alguna comunión del Espíritu, si algún afecto entrañable, si alguna misericordia,</p>
+        <p><span class="verse-num">2</span> completad mi gozo, sintiendo lo mismo, teniendo el mismo amor, unánimes, sintiendo una misma cosa.</p>
+        <p><span class="verse-num">3</span> Nada hagáis por contienda o por vanagloria; antes bien con humildad, estimando cada uno a los demás como superiores a él mismo;</p>
+        <p><span class="verse-num">4</span> no mirando cada uno por lo suyo propio, sino cada cual también por lo de los otros.</p>
+        <p><span class="verse-num">5</span> Haya, pues, en vosotros este sentir que hubo también en Cristo Jesús,</p>
+        <p><span class="verse-num">6</span> el cual, siendo en forma de Dios, no estimó el ser igual a Dios como cosa a qué aferrarse,</p>
+        <p><span class="verse-num">7</span> sino que se despojó a sí mismo, tomando forma de siervo, hecho semejante a los hombres;</p>
+        <p><span class="verse-num">8</span> y estando en la condición de hombre, se humilló a sí mismo, haciéndose obediente hasta la muerte, y muerte de cruz.</p>
+        <p><span class="verse-num">9</span> Por lo cual Dios también le exaltó hasta lo sumo, y le dio un nombre que es sobre todo nombre,</p>
+        <p><span class="verse-num">10</span> para que en el nombre de Jesús se doble toda rodilla de los que están en los cielos, y en la tierra, y debajo de la tierra;</p>
+        <p><span class="verse-num">11</span> y toda lengua confiese que Jesucristo es el Señor, para gloria de Dios Padre.</p>
+        <p><span class="verse-num">12</span> Por tanto, amados míos, como siempre habéis obedecido, no como en mi presencia solamente, sino mucho más ahora en mi ausencia, ocupaos de vuestra salvación con temor y temblor,</p>
+        <p><span class="verse-num">13</span> porque Dios es el que produce en vosotros tanto el querer como el hacer, por su buena voluntad.</p>
+        <p><span class="verse-num">14</span> Haced todo sin murmuraciones y contiendas,</p>
+        <p><span class="verse-num">15</span> para que seáis irreprensibles y sencillos, hijos de Dios sin mancha en medio de una generación maligna y perversa, en medio de la cual resplandecéis como luminares en el mundo;</p>
+        <p><span class="verse-num">16</span> reteniendo la palabra de vida, para que en el día de Cristo yo pueda gloriarme de que no he corrido en vano, ni en vano he trabajado.</p>
+        <p><span class="verse-num">17</span> E incluso si soy derramado en libación sobre el sacrificio y servicio de vuestra fe, me gozo y regocijo con todos vosotros.</p>
+        <p><span class="verse-num">18</span> Así también gozaos vosotros, y regocijaos conmigo.</p>
+        <p><span class="verse-num">19</span> Espero en el Señor Jesús enviaros pronto a Timoteo, para que también yo esté de buen ánimo al saber de vosotros.</p>
+        <p><span class="verse-num">20</span> Porque a ninguno tengo del mismo ánimo, y que sinceramente se interese por vosotros.</p>
+        <p><span class="verse-num">21</span> Porque todos buscan lo suyo propio, no lo que es de Cristo Jesús.</p>
+        <p><span class="verse-num">22</span> Pero ya conocéis los méritos de él, que como hijo a padre ha servido conmigo en el evangelio.</p>
+        <p><span class="verse-num">23</span> A éste, pues, espero enviaros en cuanto yo vea cómo van mis asuntos;</p>
+        <p><span class="verse-num">24</span> y confío en el Señor que yo también iré pronto a vosotros.</p>
+        <p><span class="verse-num">25</span> Mas tuve por necesario enviaros a Epafrodito, mi hermano y colaborador y compañero de milicia, y vuestro mensajero y ministrador de mis necesidades;</p>
+        <p><span class="verse-num">26</span> porque él tenía gran deseo de veros a todos vosotros, y gravemente se angustió porque habíais oído que había estado enfermo.</p>
+        <p><span class="verse-num">27</span> Pues en verdad estuvo enfermo, a punto de morir; pero Dios tuvo misericordia de él, y no solamente de él, sino también de mí, para que yo no tuviese tristeza sobre tristeza.</p>
+        <p><span class="verse-num">28</span> Así que le envío con mayor solicitud, para que al verle os regocijéis de nuevo, y yo esté con menos tristeza.</p>
+        <p><span class="verse-num">29</span> Recibidle, pues, en el Señor con todo gozo, y tened en estima a los que son como él,</p>
+        <p><span class="verse-num">30</span> porque por la obra de Cristo estuvo próximo a la muerte, poniendo en peligro su vida para suplir lo que faltaba en vuestro servicio hacia mí.</p>
+      </div>
+    </div>
+
+    <div id="cap3" class="tab-content">
+      <h3>Filipenses Capítulo 3 - Reina Valera 1960</h3>
+      <div class="bible-text">
+        <p><span class="verse-num">1</span> Por lo demás, hermanos, gozaos en el Señor. A mí no me es molesto el escribiros las mismas cosas, y para vosotros es seguro.</p>
+        <p><span class="verse-num">2</span> Guardaos de los perros, guardaos de los malos obreros, guardaos de la mutilación.</p>
+        <p><span class="verse-num">3</span> Porque nosotros somos la circuncisión, los que servimos por el Espíritu de Dios y nos gloriamos en Cristo Jesús, no teniendo confianza en la carne.</p>
+        <p><span class="verse-num">4</span> Aunque yo tengo también de qué confiar en la carne. Si alguno piensa que tiene de qué confiar en la carne, yo más:</p>
+        <p><span class="verse-num">5</span> circuncidado al octavo día, del linaje de Israel, de la tribu de Benjamín, hebreo de hebreos; en cuanto a la ley, fariseo;</p>
+        <p><span class="verse-num">6</span> en cuanto a celo, perseguidor de la iglesia; en cuanto a la justicia que es en la ley, irreprensible.</p>
+        <p><span class="verse-num">7</span> Pero cuantas cosas eran para mí ganancia, las he estimado como pérdida por amor de Cristo.</p>
+        <p><span class="verse-num">8</span> Y ciertamente, aun estimo todas las cosas como pérdida por la excelencia del conocimiento de Cristo Jesús, mi Señor, por amor del cual lo he perdido todo, y lo tengo por basura, para ganar a Cristo,</p>
+        <p><span class="verse-num">9</span> y ser hallado en él, no teniendo mi propia justicia, que es por la ley, sino la que es por la fe de Cristo, la justicia que es de Dios por la fe;</p>
+        <p><span class="verse-num">10</span> a fin de conocerle, y el poder de su resurrección, y la participación de sus padecimientos, llegando a ser semejante a él en su muerte,</p>
+        <p><span class="verse-num">11</span> si en alguna manera llegase a la resurrección de entre los muertos.</p>
+        <p><span class="verse-num">12</span> No que lo haya alcanzado ya, ni que ya sea perfecto; sino que prosigo, a ver si logro asir aquello para lo cual fui también asido por Cristo Jesús.</p>
+        <p><span class="verse-num">13</span> Hermanos, yo mismo no pretendo haberlo ya alcanzado; pero una cosa hago: olvidando ciertamente lo que queda atrás, y extendiéndome a lo que está delante,</p>
+        <p><span class="verse-num">14</span> prosigo a la meta, al premio del supremo llamamiento de Dios en Cristo Jesús.</p>
+        <p><span class="verse-num">15</span> Así que, todos los que somos perfectos, esto mismo sintamos; y si otra cosa sentís, esto también os lo revelará Dios.</p>
+        <p><span class="verse-num">16</span> Pero en aquello a que hemos llegado, pensemos igual, y andemos por la misma regla.</p>
+        <p><span class="verse-num">17</span> Hermanos, sed imitadores de mí, y mirad a los que así se conducen según el ejemplo que tenéis en nosotros.</p>
+        <p><span class="verse-num">18</span> Porque por ahí andan muchos, de los cuales os dije muchas veces, y aun ahora lo digo llorando, que son enemigos de la cruz de Cristo;</p>
+        <p><span class="verse-num">19</span> el fin de los cuales será perdición, cuyo dios es el vientre, y su gloria es confusión; que sólo piensan en lo terrenal.</p>
+        <p><span class="verse-num">20</span> Mas nuestra ciudadanía está en los cielos, de donde también esperamos al Salvador, al Señor Jesucristo;</p>
+        <p><span class="verse-num">21</span> el cual transformará el cuerpo de la humillación nuestra, para que sea semejante al cuerpo de la gloria suya, por el poder con el cual puede también sujetar a sí mismo todas las cosas.</p>
+      </div>
+    </div>
+
+    <div id="cap4" class="tab-content">
+      <h3>Filipenses Capítulo 4 - Reina Valera 1960</h3>
+      <div class="bible-text">
+        <p><span class="verse-num">1</span> Así que, hermanos míos amados y deseados, gozo y corona mía, estad así firmes en el Señor, amados.</p>
+        <p><span class="verse-num">2</span> Ruego a Evodia y a Síntique, que sientan lo mismo en el Señor.</p>
+        <p><span class="verse-num">3</span> También te ruego a ti, compañero fiel, que ayudes a éstas que combatieron juntamente conmigo en el evangelio, junto con Clemente también y los demás colaboradores míos, cuyos nombres están en el libro de la vida.</p>
+        <p><span class="verse-num">4</span> Regocijaos en el Señor siempre. Otra vez digo: ¡Regocijaos!</p>
+        <p><span class="verse-num">5</span> Vuestra amabilidad sea conocida de todos los hombres. El Señor está cerca.</p>
+        <p><span class="verse-num">6</span> Por nada estéis afanosos, sino sean conocidas vuestras peticiones delante de Dios en toda oración y ruego, con acción de gracias.</p>
+        <p><span class="verse-num">7</span> Y la paz de Dios, que sobrepasa todo entendimiento, guardará vuestros corazones y vuestros pensamientos en Cristo Jesús.</p>
+        <p><span class="verse-num">8</span> Por lo demás, hermanos, todo lo que es verdadero, todo lo honesto, todo lo justo, todo lo puro, todo lo amable, todo lo que es de buen nombre; si hay alguna virtud, si algo digno de alabanza, en esto pensad.</p>
+        <p><span class="verse-num">9</span> Lo que aprendisteis y recibisteis y oísteis y visteis en mí, esto haced; y el Dios de paz estará con vosotros.</p>
+        <p><span class="verse-num">10</span> En gran manera me gozo en el Señor de que al fin hayáis revivido vuestro cuidado de mí; de lo cual también estabais solícitos, pero os faltaba la oportunidad.</p>
+        <p><span class="verse-num">11</span> No lo digo porque tenga escasez, pues he aprendido a contentarme, cualquiera que sea mi situación.</p>
+        <p><span class="verse-num">12</span> Sé vivir humildemente, y sé tener abundancia; en todo y por todo estoy enseñado, así para estar saciado como para tener hambre, así para tener abundancia como para padecer necesidad.</p>
+        <p><span class="verse-num">13</span> Todo lo puedo en Cristo que me fortalece.</p>
+        <p><span class="verse-num">14</span> Sin embargo, bien hicisteis en haber participado conmigo en mi tribulación.</p>
+        <p><span class="verse-num">15</span> Y sabéis también vosotros, oh filipenses, que al principio de la predicación del evangelio, cuando partí de Macedonia, ninguna iglesia participó conmigo en razón de dar y recibir, sino vosotros solos;</p>
+        <p><span class="verse-num">16</span> porque aun a Tesalónica me enviasteis una y otra vez para mis necesidades.</p>
+        <p><span class="verse-num">17</span> No es que busque dádivas, sino que busco fruto que abunde en vuestra cuenta.</p>
+        <p><span class="verse-num">18</span> Pero todo lo he recibido, y tengo abundancia; estoy lleno, habiendo recibido de Epafrodito lo que enviasteis; olor fragante, sacrificio acepto, agradable a Dios.</p>
+        <p><span class="verse-num">19</span> Así que mi Dios os proveerá de todo lo que os falta conforme a sus riquezas en gloria en Cristo Jesús.</p>
+        <p><span class="verse-num">20</span> Al Dios y Padre nuestro sea gloria por los siglos de los siglos. Amén.</p>
+        <p><span class="verse-num">21</span> Saludad a todos los santos en Cristo Jesús. Los hermanos que están conmigo os saludan.</p>
+        <p><span class="verse-num">22</span> Todos los santos os saludan, y especialmente los de la casa de César.</p>
+        <p><span class="verse-num">23</span> La gracia de nuestro Señor Jesucristo sea con todos vosotros. Amén.</p>
+      </div>
+    </div>
+
+    <div class="file-manager">
+      <h4>📎 Archivos y Links de esta sección</h4>
+      <div class="file-upload-area">
+        <button class="file-upload-btn pdf" onclick="triggerFileUpload('lectura', 'pdf')">📄 PDF</button>
+        <button class="file-upload-btn image" onclick="triggerFileUpload('lectura', 'image')">🖼️ Imagen</button>
+        <button class="file-upload-btn audio" onclick="triggerFileUpload('lectura', 'audio')">🎵 Audio</button>
+        <button class="file-upload-btn video" onclick="triggerFileUpload('lectura', 'video')"> Video</button>
+        <button class="file-upload-btn link" onclick="openLinkForm('lectura')">🔗 Link</button>
+      </div>
+      <input type="file" id="fileInput-lectura" style="display: none;" onchange="handleFileSelect('lectura', event)" accept="*/*">
+      <div class="file-list" id="fileList-lectura">
+        <div class="file-list-header">📋 Archivos y Links cargados:</div>
+        <div class="no-files">No hay archivos ni links cargados en esta sección</div>
+      </div>
+      <div class="storage-info">
+         Almacenamiento usado: <span id="storage-lectura">0 KB</span>
+        <div class="storage-bar"><div class="storage-fill" id="storageBar-lectura" style="width: 0%"></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MAPA MENTAL -->
+  <section id="mapa-mental" class="card">
+    <h2>🧠 Mapa Mental de toda la carta</h2>
+    <p>Visualización de los temas principales de Filipenses</p>
+    
+    <div class="info-grid">
+      <div class="info-box">
+        <h3> Capítulo 1: Cristo es mi vida</h3>
+        <ul>
+          <li>Saludos y acción de gracias (1:1-11)</li>
+          <li>El evangelio avanza en las cadenas (1:12-20)</li>
+          <li>Vivir es Cristo, morir es ganancia (1:21-26)</li>
+          <li>Vida digna del evangelio (1:27-30)</li>
+        </ul>
+      </div>
+      <div class="info-box">
+        <h3>📖 Capítulo 2: La mente de Cristo</h3>
+        <ul>
+          <li>Llamado a la unidad humilde (2:1-4)</li>
+          <li>El Carmen Christi (2:5-11)</li>
+          <li>Soberanía y responsabilidad (2:12-18)</li>
+          <li>Timoteo y Epafrodito (2:19-30)</li>
+        </ul>
+      </div>
+      <div class="info-box">
+        <h3>📖 Capítulo 3: Ciudadanos del cielo</h3>
+        <ul>
+          <li>Advertencia a los judaizantes (3:1-3)</li>
+          <li>El inventario de la gracia (3:4-11)</li>
+          <li>La meta del corredor (3:12-14)</li>
+          <li>Nuestra ciudadanía celestial (3:15-21)</li>
+        </ul>
+      </div>
+      <div class="info-box">
+        <h3>📖 Capítulo 4: La paz de Dios</h3>
+        <ul>
+          <li>Gozo y unidad (4:1-3)</li>
+          <li>Antídoto contra la ansiedad (4:4-9)</li>
+          <li>El secreto del contentamiento (4:10-13)</li>
+          <li>Generosidad como adoración (4:14-23)</li>
+        </ul>
+      </div>
+    </div>
+
+    <h3>🎯 Temas Transversales</h3>
+    <div class="info-grid">
+      <div class="info-box">😊 <strong>Gozo</strong></div>
+      <div class="info-box">🤝 <strong>Unidad</strong></div>
+      <div class="info-box">🙇 <strong>Humildad</strong></div>
+      <div class="info-box">👑 <strong>Ciudadanía celestial</strong></div>
+    </div>
+
+    <div class="file-manager">
+      <h4>📎 Archivos y Links de esta sección</h4>
+      <div class="file-upload-area">
+        <button class="file-upload-btn pdf" onclick="triggerFileUpload('mapa-mental', 'pdf')">📄 PDF</button>
+        <button class="file-upload-btn image" onclick="triggerFileUpload('mapa-mental', 'image')">🖼️ Imagen</button>
+        <button class="file-upload-btn audio" onclick="triggerFileUpload('mapa-mental', 'audio')">🎵 Audio</button>
+        <button class="file-upload-btn video" onclick="triggerFileUpload('mapa-mental', 'video')">🎥 Video</button>
+        <button class="file-upload-btn link" onclick="openLinkForm('mapa-mental')">🔗 Link</button>
+      </div>
+      <input type="file" id="fileInput-mapa-mental" style="display: none;" onchange="handleFileSelect('mapa-mental', event)" accept="*/*">
+      <div class="file-list" id="fileList-mapa-mental">
+        <div class="file-list-header">📋 Archivos y Links cargados:</div>
+        <div class="no-files">No hay archivos ni links cargados en esta sección</div>
+      </div>
+      <div class="storage-info">
+        💾 Almacenamiento usado: <span id="storage-mapa-mental">0 KB</span>
+        <div class="storage-bar"><div class="storage-fill" id="storageBar-mapa-mental" style="width: 0%"></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTEXTO HISTÓRICO -->
+  <section id="contexto" class="card">
+    <h2>🏛️ Contexto Histórico de la Carta</h2>
+    <p>El mundo en el que nació la epístola</p>
+    
+    <h3>🏛️ Filipos como Colonia Romana</h3>
+    <p><strong>Ius Italicum:</strong> Tras la victoria de Octavio en el 31 a.C., se le otorgó el <em>Ius Italicum</em>, el privilegio legal más alto del Imperio. Como destaca Peter O'Brien, esto significaba que la ciudad se regía por el derecho romano y sus habitantes poseían la ciudadanía romana.</p>
+    <p>Geográficamente, era una parada estratégica en la <strong>Via Egnatia</strong>, la arteria militar que conectaba Bizancio con el Adriático.</p>
+
+    <h3>📜 Las Cuatro Causas de la Epístola (Pérez Millos)</h3>
+    <div class="info-grid">
+      <div class="info-box"><strong>1️⃣ Expresar Gratitud</strong><br>Agradecer la ofrenda financiera traída por Epafrodito.</div>
+      <div class="info-box"><strong>2️ Recomendar a Epafrodito</strong><br>Explicar el retraso en su retorno tras su grave enfermedad.</div>
+      <div class="info-box"><strong>3️⃣ Advertir contra Falsos Maestros</strong><br>Exhortar contra los maestros legalistas.</div>
+      <div class="info-box"><strong>4️ Exhortar a la Unidad</strong><br>Urgir la unidad encarnada en la mente de Cristo.</div>
+    </div>
+
+    <h3>📅 Cronología del Ministerio de Pablo en Filipos</h3>
+    <div class="timeline">
+      <div class="timeline-item"><strong>~49-50 d.C.</strong> - Fundación de la iglesia en el segundo viaje misionero (Hechos 16)</div>
+      <div class="timeline-item"><strong>~56 d.C.</strong> - Tercer viaje misionero, Pablo recibe ofrendas de los filipenses</div>
+      <div class="timeline-item"><strong>~62 d.C.</strong> - Pablo escribe la carta desde la prisión en Roma</div>
+    </div>
+
+    <div class="file-manager">
+      <h4>📎 Archivos y Links de esta sección</h4>
+      <div class="file-upload-area">
+        <button class="file-upload-btn pdf" onclick="triggerFileUpload('contexto', 'pdf')">📄 PDF</button>
+        <button class="file-upload-btn image" onclick="triggerFileUpload('contexto', 'image')">🖼️ Imagen</button>
+        <button class="file-upload-btn audio" onclick="triggerFileUpload('contexto', 'audio')"> Audio</button>
+        <button class="file-upload-btn video" onclick="triggerFileUpload('contexto', 'video')">🎥 Video</button>
+        <button class="file-upload-btn link" onclick="openLinkForm('contexto')">🔗 Link</button>
+      </div>
+      <input type="file" id="fileInput-contexto" style="display: none;" onchange="handleFileSelect('contexto', event)" accept="*/*">
+      <div class="file-list" id="fileList-contexto">
+        <div class="file-list-header">📋 Archivos y Links cargados:</div>
+        <div class="no-files">No hay archivos ni links cargados en esta sección</div>
+      </div>
+      <div class="storage-info">
+        💾 Almacenamiento usado: <span id="storage-contexto">0 KB</span>
+        <div class="storage-bar"><div class="storage-fill" id="storageBar-contexto" style="width: 0%"></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- UBICACIÓN GEOGRÁFICA -->
+  <section id="ubicacion" class="card">
+    <h2>📍 Ubicación Geográfica</h2>
+    <p>Filipos en el mundo antiguo</p>
+    
+    <h3>📊 Datos Geográficos</h3>
+    <table style="width:100%; border-collapse:collapse; margin:15px 0;">
+      <tr style="background:#8B4513; color:#fff;"><th style="padding:10px; text-align:left;">Región</th><td style="padding:10px; border:1px solid #D2B48C;">Macedonia Oriental</td></tr>
+      <tr style="background:#f9f3e8;"><th style="padding:10px; text-align:left;">País actual</th><td style="padding:10px; border:1px solid #D2B48C;">Grecia</td></tr>
+      <tr><th style="padding:10px; text-align:left;">Coordenadas</th><td style="padding:10px; border:1px solid #D2B48C;">41°00′45″N 24°17′10″E</td></tr>
+      <tr style="background:#f9f3e8;"><th style="padding:10px; text-align:left;">Puerto más cercano</th><td style="padding:10px; border:1px solid #D2B48C;">Neápolis (Kavala)</td></tr>
+      <tr><th style="padding:10px; text-align:left;">Distancia a Roma</th><td style="padding:10px; border:1px solid #D2B48C;">~1.300 km por la Via Egnatia</td></tr>
+    </table>
+
+    <h3>🏛️ Importancia Estratégica</h3>
+    <ul>
+      <li>Parada clave en la Via Egnatia</li>
+      <li>Conexión entre Roma y las provincias orientales</li>
+      <li>Colonia romana con Ius Italicum</li>
+      <li>Primera ciudad europea donde Pablo predicó</li>
+    </ul>
+
+    <div class="file-manager">
+      <h4>📎 Archivos y Links de esta sección</h4>
+      <div class="file-upload-area">
+        <button class="file-upload-btn pdf" onclick="triggerFileUpload('ubicacion', 'pdf')">📄 PDF</button>
+        <button class="file-upload-btn image" onclick="triggerFileUpload('ubicacion', 'image')">🖼️ Imagen</button>
+        <button class="file-upload-btn audio" onclick="triggerFileUpload('ubicacion', 'audio')">🎵 Audio</button>
+        <button class="file-upload-btn video" onclick="triggerFileUpload('ubicacion', 'video')">🎥 Video</button>
+        <button class="file-upload-btn link" onclick="openLinkForm('ubicacion')"> Link</button>
+      </div>
+      <input type="file" id="fileInput-ubicacion" style="display: none;" onchange="handleFileSelect('ubicacion', event)" accept="*/*">
+      <div class="file-list" id="fileList-ubicacion">
+        <div class="file-list-header">📋 Archivos y Links cargados:</div>
+        <div class="no-files">No hay archivos ni links cargados en esta sección</div>
+      </div>
+      <div class="storage-info">
+        💾 Almacenamiento usado: <span id="storage-ubicacion">0 KB</span>
+        <div class="storage-bar"><div class="storage-fill" id="storageBar-ubicacion" style="width: 0%"></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MAPA DE LA ZONA -->
+  <section id="mapa-zona" class="card">
+    <h2>🗺️ Mapa de la Zona</h2>
+    <p>La ruta de Pablo y la ubicación de Filipos</p>
+    
+    <div class="map-container">
+      <h4>🗺️ Mapa 1: Filipos y la Via Egnatia</h4>
+      <img id="map-egnatia" src="" alt="Mapa de la Via Egnatia" onclick="openModal('image', this.src, 'Mapa de la Via Egnatia')" style="cursor: pointer;" onerror="this.src='data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iODAwIiBoZWlnaHQ9IjQwMCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48cmVjdCB3aWR0aD0iODAwIiBoZWlnaHQ9IjQwMCIgZmlsbD0iI2QyYjQ4YyIvPjx0ZXh0IHg9IjQwMCIgeT0iMjAwIiBmb250LWZhbWlseT0iQXJpYWwiIGZvbnQtc2l6ZT0iMjQiIGZpbGw9IiM2NTQzMjEiIHRleHQtYW5jaG9yPSJtaWRkbGUiPk1hcGEgZGUgRmlsaXBvczwvdGV4dD48L3N2Zz4='">
+      
+      <div class="map-legend">
+        <h4>📋 Leyenda del Mapa</h4>
+        <div class="legend-item"><div class="legend-color red"></div><span><strong>Via Egnatia</strong> - Ruta principal romana</span></div>
+        <div class="legend-item"><div class="legend-color yellow"></div><span><strong>Via Appia</strong> - Roma con Brindisi</span></div>
+        <div class="legend-item"><div class="legend-color green"></div><span><strong>Trazados secundarios</strong></span></div>
+        <div class="legend-item"><div class="legend-color blue"></div><span><strong>Ruta marítima</strong></span></div>
+      </div>
+    </div>
+
+    <div class="file-manager">
+      <h4>📎 Archivos y Links de esta sección</h4>
+      <div class="file-upload-area">
+        <button class="file-upload-btn pdf" onclick="triggerFileUpload('mapa-zona', 'pdf')">📄 PDF</button>
+        <button class="file-upload-btn image" onclick="triggerFileUpload('mapa-zona', 'image')">️ Imagen</button>
+        <button class="file-upload-btn audio" onclick="triggerFileUpload('mapa-zona', 'audio')">🎵 Audio</button>
+        <button class="file-upload-btn video" onclick="triggerFileUpload('mapa-zona', 'video')">🎥 Video</button>
+        <button class="file-upload-btn link" onclick="openLinkForm('mapa-zona')"> Link</button>
+      </div>
+      <input type="file" id="fileInput-mapa-zona" style="display: none;" onchange="handleFileSelect('mapa-zona', event)" accept="*/*">
+      <div class="file-list" id="fileList-mapa-zona">
+        <div class="file-list-header">📋 Archivos y Links cargados:</div>
+        <div class="no-files">No hay archivos ni links cargados en esta sección</div>
+      </div>
+      <div class="storage-info">
+        💾 Almacenamiento usado: <span id="storage-mapa-zona">0 KB</span>
+        <div class="storage-bar"><div class="storage-fill" id="storageBar-mapa-zona" style="width: 0%"></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ESTUDIO TEOLÓGICO -->
+  <section id="teologico" class="card">
+    <h2>⛪ Estudio Teológico</h2>
+    
+    <div class="tabs">
+      <div class="tab active" onclick="showTab('teo1', this)">Capítulo 1</div>
+      <div class="tab" onclick="showTab('teo2', this)">Capítulo 2</div>
+      <div class="tab" onclick="showTab('teo3', this)">Capítulo 3</div>
+      <div class="tab" onclick="showTab('teo4', this)">Capítulo 4</div>
+    </div>
+
+    <div id="teo1" class="tab-content active">
+      <h3>Capítulo 1: El Evangelio avanza en medio de cadenas</h3>
+      <h4>🎯 Temas Teológicos Principales</h4>
+      <ol>
+        <li><strong>La Soberanía de Dios en el Sufrimiento</strong> - Las cadenas de Pablo no son un error, sino parte del plan mayor de Dios.</li>
+        <li><strong>La Perseverancia de los Santos</strong> - "El que comenzó en vosotros la buena obra, la perfeccionará" (1:6).</li>
+        <li><strong>Cristo como Centro Ontológico</strong> - "Para mí el vivir es Cristo" (1:21).</li>
+        <li><strong>El Sufrimiento como Privilegio</strong> - "Os es concedido... que padezcáis por él" (1:29).</li>
+      </ol>
+    </div>
+
+    <div id="teo2" class="tab-content">
+      <h3>Capítulo 2: La mente de Cristo y la comunidad sierva</h3>
+      <h4> Temas Teológicos Principales</h4>
+      <ol>
+        <li><strong>La Humildad como Virtud Suprema</strong> - ταπεινοφροσύνη (tapeinophrosyne): "humildad de mente".</li>
+        <li><strong>Cristología Ontológica y Funcional</strong> - El Carmen Christi (2:5-11).</li>
+        <li><strong>Soberanía Divina y Responsabilidad Humana</strong> - "Ocupaos en vuestra salvación... porque Dios es el que produce" (2:12-13).</li>
+        <li><strong>La Iglesia como Luminares</strong> - "Resplandecéis como luminares en el mundo" (2:15).</li>
+      </ol>
+    </div>
+
+    <div id="teo3" class="tab-content">
+      <h3>Capítulo 3: La justicia de Dios y el conocimiento de Cristo</h3>
+      <h4>🎯 Temas Teológicos Principales</h4>
+      <ol>
+        <li><strong>Justificación por la Fe</strong> - Contraste radical entre "mi propia justicia" y "la justicia de Dios".</li>
+        <li><strong>La Circuncisión del Corazón</strong> - Los creyentes son la verdadera circuncisión (3:3).</li>
+        <li><strong>Escatología Realizada</strong> - Poseemos la ciudadanía (πολίτευμα) celestial ahora.</li>
+        <li><strong>Transformación Escatológica</strong> - "Transformará el cuerpo de la humillación nuestra" (3:21).</li>
+      </ol>
+    </div>
+
+    <div id="teo4" class="tab-content">
+      <h3>Capítulo 4: La paz de Dios y el contentamiento cristiano</h3>
+      <h4>🎯 Temas Teológicos Principales</h4>
+      <ol>
+        <li><strong>La Paz como Defensa Militar</strong> - φρουρήσει (v. 7): término militar que significa "custodiar".</li>
+        <li><strong>Las Ocho Virtudes del Pensamiento</strong> - Verdadero, honesto, justo, puro, amable, de buen nombre, virtuoso, digno de alabanza (4:8).</li>
+        <li><strong>Contentamiento Cristiano vs. Estoicismo</strong> - αὐτάρκης (v. 11).</li>
+        <li><strong>Generosidad como Adoración</strong> - "Olor fragante, sacrificio acepto" (4:18).</li>
+      </ol>
+    </div>
+
+    <div class="file-manager">
+      <h4>📎 Archivos y Links de esta sección</h4>
+      <div class="file-upload-area">
+        <button class="file-upload-btn pdf" onclick="triggerFileUpload('teologico', 'pdf')">📄 PDF</button>
+        <button class="file-upload-btn image" onclick="triggerFileUpload('teologico', 'image')">️ Imagen</button>
+        <button class="file-upload-btn audio" onclick="triggerFileUpload('teologico', 'audio')">🎵 Audio</button>
+        <button class="file-upload-btn video" onclick="triggerFileUpload('teologico', 'video')">🎥 Video</button>
+        <button class="file-upload-btn link" onclick="openLinkForm('teologico')">🔗 Link</button>
+      </div>
+      <input type="file" id="fileInput-teologico" style="display: none;" onchange="handleFileSelect('teologico', event)" accept="*/*">
+      <div class="file-list" id="fileList-teologico">
+        <div class="file-list-header">📋 Archivos y Links cargados:</div>
+        <div class="no-files">No hay archivos ni links cargados en esta sección</div>
+      </div>
+      <div class="storage-info">
+        💾 Almacenamiento usado: <span id="storage-teologico">0 KB</span>
+        <div class="storage-bar"><div class="storage-fill" id="storageBar-teologico" style="width: 0%"></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EXÉGESIS -->
+  <section id="exegesis" class="card">
+    <h2> Exégesis de la Carta</h2>
+    
+    <div class="tabs">
+      <div class="tab active" onclick="showTab('exe1', this)">Capítulo 1</div>
+      <div class="tab" onclick="showTab('exe2', this)">Capítulo 2</div>
+      <div class="tab" onclick="showTab('exe3', this)">Capítulo 3</div>
+      <div class="tab" onclick="showTab('exe4', this)">Capítulo 4</div>
+    </div>
+
+    <div id="exe1" class="tab-content active">
+      <h3>Análisis morfosintáctico - Capítulo 1</h3>
+      <h4>I. Saludo Apostólico (1:1-2)</h4>
+      <ul>
+        <li><span class="greek">δοῦλοι</span> (douloi): Pablo se identifica como "esclavos" de Jesucristo.</li>
+        <li><strong>"Obispos y Diáconos"</strong>: Primera mención explícita de estos oficios en el NT.</li>
+      </ul>
+    </div>
+
+    <div id="exe2" class="tab-content">
+      <h3>Análisis morfosintáctico - Capítulo 2</h3>
+      <h4>I. El Llamado a la Unidad Humilde (2:1-4)</h4>
+      <ul>
+        <li><span class="greek">ταπεινοφροσύνη</span> (tapeinophrosyne): "Humildad de mente".</li>
+      </ul>
+    </div>
+
+    <div id="exe3" class="tab-content">
+      <h3>Análisis morfosintáctico - Capítulo 3</h3>
+      <h4>I. Advertencia contra los Judaizantes (3:1-3)</h4>
+      <ul>
+        <li><strong>"Perros"</strong> (<span class="greek">κύνας</span>): Pablo invierte el término contra los judaizantes.</li>
+      </ul>
+    </div>
+
+    <div id="exe4" class="tab-content">
+      <h3>Análisis morfosintáctico - Capítulo 4</h3>
+      <h4>I. El Llamado al Gozo y la Unidad (4:1-3)</h4>
+      <p><span class="greek">φρονεῖν</span> (v. 2): "Que sientan lo mismo".</p>
+    </div>
+
+    <div class="file-manager">
+      <h4>📎 Archivos y Links de esta sección</h4>
+      <div class="file-upload-area">
+        <button class="file-upload-btn pdf" onclick="triggerFileUpload('exegesis', 'pdf')">📄 PDF</button>
+        <button class="file-upload-btn image" onclick="triggerFileUpload('exegesis', 'image')">🖼️ Imagen</button>
+        <button class="file-upload-btn audio" onclick="triggerFileUpload('exegesis', 'audio')">🎵 Audio</button>
+        <button class="file-upload-btn video" onclick="triggerFileUpload('exegesis', 'video')">🎥 Video</button>
+        <button class="file-upload-btn link" onclick="openLinkForm('exegesis')"> Link</button>
+      </div>
+      <input type="file" id="fileInput-exegesis" style="display: none;" onchange="handleFileSelect('exegesis', event)" accept="*/*">
+      <div class="file-list" id="fileList-exegesis">
+        <div class="file-list-header">📋 Archivos y Links cargados:</div>
+        <div class="no-files">No hay archivos ni links cargados en esta sección</div>
+      </div>
+      <div class="storage-info">
+        💾 Almacenamiento usado: <span id="storage-exegesis">0 KB</span>
+        <div class="storage-bar"><div class="storage-fill" id="storageBar-exegesis" style="width: 0%"></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MATERIAL DE APOYO -->
+  <section id="material" class="card">
+    <h2> Material de Apoyo Bíblico</h2>
+    <p>Recursos audiovisuales, cartográficos y auditivos para el estudio</p>
+
+    <h3>📺 Video 1: Introducción a Filipenses</h3>
+    <div class="info-box">
+      <h4>▶️ Video: "La Carta del Gozo - Introducción"</h4>
+      <p><strong>Duración:</strong> 25 minutos</p>
+      <p><strong>Contenido:</strong> Contexto histórico, segundo viaje misionero, estructura literaria, temas teológicos.</p>
+    </div>
+
+    <h3>🗺️ Mapas</h3>
+    <div class="map-container">
+      <h4>🗺️ Mapa 1: Filipos y la Via Egnatia</h4>
+      <img id="map-egnatia-2" src="" alt="Mapa de la Via Egnatia" onclick="openModal('image', this.src, 'Mapa de la Via Egnatia')" style="cursor: pointer;" onerror="this.src='data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iODAwIiBoZWlnaHQ9IjQwMCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48cmVjdCB3aWR0aD0iODAwIiBoZWlnaHQ9IjQwMCIgZmlsbD0iI2QyYjQ4YyIvPjx0ZXh0IHg9IjQwMCIgeT0iMjAwIiBmb250LWZhbWlseT0iQXJpYWwiIGZvbnQtc2l6ZT0iMjQiIGZpbGw9IiM2NTQzMjEiIHRleHQtYW5jaG9yPSJtaWRkbGUiPk1hcGEgZGUgRmlsaXBvczwvdGV4dD48L3N2Zz4='">
+    </div>
+
+    <h3>🎧 Audios - Lectura en voz alta</h3>
+    <div class="info-box">
+      <p><strong>🎙️ Audio 1:</strong> Lectura de Filipenses Capítulo 1</p>
+      <p><strong>🎼 Audio 2:</strong> El Carmen Christi (Filipenses 2:5-11)</p>
+      <p><strong>👑 Audio 3:</strong> La Ciudadanía Celestial (Filipenses 3:20-21)</p>
+      <p><strong>💪 Audio 4:</strong> Meditación - "Todo lo puedo en Cristo"</p>
+    </div>
+
+    <div class="file-manager">
+      <h4>📎 Archivos y Links de esta sección</h4>
+      <div class="file-upload-area">
+        <button class="file-upload-btn pdf" onclick="triggerFileUpload('material', 'pdf')">📄 PDF</button>
+        <button class="file-upload-btn image" onclick="triggerFileUpload('material', 'image')">️ Imagen</button>
+        <button class="file-upload-btn audio" onclick="triggerFileUpload('material', 'audio')">🎵 Audio</button>
+        <button class="file-upload-btn video" onclick="triggerFileUpload('material', 'video')"> Video</button>
+        <button class="file-upload-btn link" onclick="openLinkForm('material')">🔗 Link</button>
+      </div>
+      <input type="file" id="fileInput-material" style="display: none;" onchange="handleFileSelect('material', event)" accept="*/*">
+      <div class="file-list" id="fileList-material">
+        <div class="file-list-header">📋 Archivos y Links cargados:</div>
+        <div class="no-files">No hay archivos ni links cargados en esta sección</div>
+      </div>
+      <div class="storage-info">
+        💾 Almacenamiento usado: <span id="storage-material">0 KB</span>
+        <div class="storage-bar"><div class="storage-fill" id="storageBar-material" style="width: 0%"></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- DOCUMENTOS PDF -->
+  <section id="pdf-docs" class="card">
+    <h2>📄 Documentos PDF</h2>
+    <p>Carga y visualiza documentos PDF relacionados con el estudio de Filipenses</p>
+
+    <div class="pdf-uploader">
+      <h4>📤 Cargar Nuevo Documento PDF</h4>
+      <p>Selecciona un archivo PDF para agregarlo a la biblioteca de documentos</p>
+      <input type="file" id="pdfFileInput" accept=".pdf" style="display: none;" onchange="handlePdfUpload(event)">
+      <button class="pdf-upload-btn" onclick="document.getElementById('pdfFileInput').click()">
+        📁 Seleccionar Archivo PDF
+      </button>
+      <p style="margin-top: 10px; font-size: 0.9em; color: #666;">
+        Formatos aceptados: PDF | Tamaño máximo: 10MB
+      </p>
+    </div>
+
+    <div class="pdf-list" id="pdfList">
+      <h4> Biblioteca de Documentos</h4>
+      <div id="pdfContainer">
+        <div class="no-files">
+          <p>📭 No hay documentos cargados aún</p>
+          <p>Carga tu primer PDF usando el botón de arriba</p>
+        </div>
+      </div>
+    </div>
+
+    <div id="pdfViewerContainer" style="display: none;">
+      <h4>👁️ Visor de PDF</h4>
+      <div class="pdf-viewer">
+        <iframe id="pdfViewer" src=""></iframe>
+      </div>
+      <button class="btn" onclick="closePdfViewer()" style="margin-top: 10px;">
+        ✖ Cerrar Visor
+      </button>
+    </div>
+  </section>
+
+  <!-- CUESTIONARIOS -->
+  <section id="cuestionarios" class="card">
+    <h2>✍️ Cuestionarios</h2>
+    <p>Preguntas de investigación y repaso</p>
+
+    <h3>Cuestionario - Capítulo 1</h3>
+    <div class="quiz">
+      <div class="quiz-question">
+        <p><strong>1. ¿Qué término griego usa Pablo para identificarse a sí mismo en Filipenses 1:1?</strong></p>
+        <div class="quiz-options">
+          <label><input type="radio" name="q1_1"> a) ἀπόστολος (apóstol)</label>
+          <label><input type="radio" name="q1_1"> b) δολοι (siervos/esclavos)</label>
+          <label><input type="radio" name="q1_1"> c) ἐπίσκοπος (obispo)</label>
+        </div>
+      </div>
+      <div class="quiz-question">
+        <p><strong>2. ¿Qué término militar usa Pablo en 1:12 para describir el "progreso" del evangelio?</strong></p>
+        <div class="quiz-options">
+          <label><input type="radio" name="q1_2"> a) νίκη (victoria)</label>
+          <label><input type="radio" name="q1_2"> b) στρατός (ejército)</label>
+          <label><input type="radio" name="q1_2"> c) προκοπήν (avance/progreso)</label>
+        </div>
+      </div>
+      <div class="quiz-question">
+        <p><strong>3. ¿Qué significa "para mí el vivir es Cristo" (1:21)?</strong></p>
+        <div class="quiz-options">
+          <label><input type="radio" name="q1_3"> a) El valor ontológico de la vida está solo en el Mesías</label>
+          <label><input type="radio" name="q1_3"> b) Pablo quiere morir inmediatamente</label>
+          <label><input type="radio" name="q1_3"> c) La vida terrenal no tiene valor</label>
+        </div>
+      </div>
+      <button class="btn" onclick="alert('Respuestas: 1-b, 2-c, 3-a')">Evaluar Respuestas</button>
+    </div>
+
+    <h3>Cuestionario - Capítulo 2</h3>
+    <div class="quiz">
+      <div class="quiz-question">
+        <p><strong>1. ¿Qué término griego significa "humildad de mente" en 2:3?</strong></p>
+        <div class="quiz-options">
+          <label><input type="radio" name="q2_1"> a) ταπεινοφροσύνη (tapeinophrosyne)</label>
+          <label><input type="radio" name="q2_1"> b) ἀγάπη (agape)</label>
+          <label><input type="radio" name="q2_1"> c) σοφία (sabiduría)</label>
+        </div>
+      </div>
+      <div class="quiz-question">
+        <p><strong>2. ¿Qué significa μορφή en 2:6?</strong></p>
+        <div class="quiz-options">
+          <label><input type="radio" name="q2_2"> a) Apariencia externa</label>
+          <label><input type="radio" name="q2_2"> b) Naturaleza esencial e intrínseca</label>
+          <label><input type="radio" name="q2_2"> c) Forma visible temporal</label>
+        </div>
+      </div>
+      <button class="btn" onclick="alert('Respuestas: 1-a, 2-b')">Evaluar Respuestas</button>
+    </div>
+
+    <div class="file-manager">
+      <h4>📎 Archivos y Links de esta sección</h4>
+      <div class="file-upload-area">
+        <button class="file-upload-btn pdf" onclick="triggerFileUpload('cuestionarios', 'pdf')">📄 PDF</button>
+        <button class="file-upload-btn image" onclick="triggerFileUpload('cuestionarios', 'image')">️ Imagen</button>
+        <button class="file-upload-btn audio" onclick="triggerFileUpload('cuestionarios', 'audio')">🎵 Audio</button>
+        <button class="file-upload-btn video" onclick="triggerFileUpload('cuestionarios', 'video')">🎥 Video</button>
+        <button class="file-upload-btn link" onclick="openLinkForm('cuestionarios')">🔗 Link</button>
+      </div>
+      <input type="file" id="fileInput-cuestionarios" style="display: none;" onchange="handleFileSelect('cuestionarios', event)" accept="*/*">
+      <div class="file-list" id="fileList-cuestionarios">
+        <div class="file-list-header">📋 Archivos y Links cargados:</div>
+        <div class="no-files">No hay archivos ni links cargados en esta sección</div>
+      </div>
+      <div class="storage-info">
+        💾 Almacenamiento usado: <span id="storage-cuestionarios">0 KB</span>
+        <div class="storage-bar"><div class="storage-fill" id="storageBar-cuestionarios" style="width: 0%"></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- NOTAS DEL ALUMNO -->
+  <section id="notas" class="card">
+    <h2>📝 Notas del Alumno</h2>
+    <p>Tus apuntes personales (se guardan automáticamente)</p>
+    
+    <label for="chapter-select"><strong>Capítulo en estudio:</strong></label>
+    <select id="chapter-select" style="padding:8px; margin:10px 0; border-radius:6px; border:1px solid #D2B48C; width: 100%; max-width: 300px;">
+      <option>General</option>
+      <option>Capítulo 1</option>
+      <option>Capítulo 2</option>
+      <option>Capítulo 3</option>
+      <option>Capítulo 4</option>
+    </select>
+    
+    <textarea class="notes-area" placeholder="💡 Consejo: Usa este espacio para anotar observaciones exegéticas, aplicaciones personales, preguntas de estudio y reflexiones devocionales."></textarea>
+    
+    <div style="margin-top:15px; display: flex; gap: 10px; flex-wrap: wrap;">
+      <button class="btn" onclick="saveNotes()">💾 Guardar Notas</button>
+      <button class="btn" style="background:#666;" onclick="clearNotes()">🗑️ Borrar Todo</button>
+      <button class="btn" style="background:#2e7d32;" onclick="exportNotes()">📤 Exportar</button>
+    </div>
+    
+    <p style="margin-top:15px; color:green; display:none;" id="save-msg">✅ Notas guardadas exitosamente</p>
+
+    <div class="file-manager">
+      <h4>📎 Archivos y Links de esta sección</h4>
+      <div class="file-upload-area">
+        <button class="file-upload-btn pdf" onclick="triggerFileUpload('notas', 'pdf')">📄 PDF</button>
+        <button class="file-upload-btn image" onclick="triggerFileUpload('notas', 'image')">🖼️ Imagen</button>
+        <button class="file-upload-btn audio" onclick="triggerFileUpload('notas', 'audio')">🎵 Audio</button>
+        <button class="file-upload-btn video" onclick="triggerFileUpload('notas', 'video')"> Video</button>
+        <button class="file-upload-btn link" onclick="openLinkForm('notas')">🔗 Link</button>
+      </div>
+      <input type="file" id="fileInput-notas" style="display: none;" onchange="handleFileSelect('notas', event)" accept="*/*">
+      <div class="file-list" id="fileList-notas">
+        <div class="file-list-header">📋 Archivos y Links cargados:</div>
+        <div class="no-files">No hay archivos ni links cargados en esta sección</div>
+      </div>
+      <div class="storage-info">
+        💾 Almacenamiento usado: <span id="storage-notas">0 KB</span>
+        <div class="storage-bar"><div class="storage-fill" id="storageBar-notas" style="width: 0%"></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BIBLIOGRAFÍA -->
+  <section id="bibliografia" class="card">
+    <h2>📚 Bibliografía</h2>
+    <p>Fuentes académicas y recursos de consulta</p>
+    
+    <h3>📖 Fuentes Académicas Principales</h3>
+    <ul class="bibliography">
+      <li><strong>Pérez Millos, Samuel</strong> - Comentario Exegético al Texto Griego del Nuevo Testamento: Filipenses</li>
+      <li><strong>Fee, Gordon D.</strong> - Paul's Letter to the Philippians</li>
+      <li><strong>O'Brien, Peter T.</strong> - The Epistle to the Philippians</li>
+      <li><strong>Henry, Matthew</strong> - Comentario Bíblico de Matthew Henry</li>
+      <li><strong>Barclay, William</strong> - Comentario al Nuevo Testamento: Filipenses</li>
+    </ul>
+
+    <div class="file-manager">
+      <h4>📎 Archivos y Links de esta sección</h4>
+      <div class="file-upload-area">
+        <button class="file-upload-btn pdf" onclick="triggerFileUpload('bibliografia', 'pdf')">📄 PDF</button>
+        <button class="file-upload-btn image" onclick="triggerFileUpload('bibliografia', 'image')">🖼️ Imagen</button>
+        <button class="file-upload-btn audio" onclick="triggerFileUpload('bibliografia', 'audio')"> Audio</button>
+        <button class="file-upload-btn video" onclick="triggerFileUpload('bibliografia', 'video')">🎥 Video</button>
+        <button class="file-upload-btn link" onclick="openLinkForm('bibliografia')"> Link</button>
+      </div>
+      <input type="file" id="fileInput-bibliografia" style="display: none;" onchange="handleFileSelect('bibliografia', event)" accept="*/*">
+      <div class="file-list" id="fileList-bibliografia">
+        <div class="file-list-header">📋 Archivos y Links cargados:</div>
+        <div class="no-files">No hay archivos ni links cargados en esta sección</div>
+      </div>
+      <div class="storage-info">
+        💾 Almacenamiento usado: <span id="storage-bibliografia">0 KB</span>
+        <div class="storage-bar"><div class="storage-fill" id="storageBar-bibliografia" style="width: 0%"></div></div>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<div class="footer">
+  <p>© 2026 Instituto de Estudios Bíblicos. Recurso educativo para estudio teológico avanzado.</p>
+  <p><em>"La gracia de nuestro Señor Jesucristo sea con todos vosotros. Amén." - Filipenses 4:23</em></p>
+</div>
+
+<!-- Modal Viewer -->
+<div class="modal-overlay" id="modalOverlay" onclick="closeModal(event)">
+  <div class="modal-content" onclick="event.stopPropagation()">
+    <div class="modal-header">
+      <h3 id="modalTitle">Visor de Archivo</h3>
+      <button class="modal-close" onclick="closeModal()">✕</button>
+    </div>
+    <div class="modal-body" id="modalBody">
+    </div>
+  </div>
+</div>
+
+<!-- Delete Confirmation Modal -->
+<div class="modal-overlay" id="deleteModal">
+  <div class="form-modal">
+    <h3>⚠️ Confirmar Eliminación</h3>
+    <p>¿Estás seguro de que deseas eliminar este elemento? Esta acción no se puede deshacer.</p>
+    <p id="deleteItemName" style="font-weight: bold; color: #d32f2f; margin-top: 10px; word-break: break-word;"></p>
+    <div class="form-actions">
+      <button class="btn btn-cancel" onclick="closeDeleteModal()">Cancelar</button>
+      <button class="btn btn-confirm" onclick="confirmDelete()">🗑️ Eliminar</button>
+    </div>
+  </div>
+</div>
+
+<!-- Link Modal -->
+<div class="modal-overlay" id="linkModal">
+  <div class="form-modal">
+    <h3 id="linkModalTitle">🔗 Agregar Link de Consulta</h3>
+    <div class="form-group">
+      <label for="linkTitle">Título del Link:</label>
+      <input type="text" id="linkTitle" placeholder="Ej: Comentario sobre Filipenses 1">
+    </div>
+    <div class="form-group">
+      <label for="linkUrl">URL:</label>
+      <input type="url" id="linkUrl" placeholder="https://ejemplo.com/recurso">
+    </div>
+    <div class="form-group">
+      <label for="linkDescription">Descripción (opcional):</label>
+      <textarea id="linkDescription" placeholder="Breve descripción del contenido..."></textarea>
+    </div>
+    <div class="form-actions">
+      <button class="btn btn-cancel" onclick="closeLinkModal()">Cancelar</button>
+      <button class="btn" id="linkSaveBtn" onclick="saveLink()">💾 Guardar Link</button>
+    </div>
+  </div>
+</div>
+
+<!-- Edit Modal -->
+<div class="modal-overlay" id="editModal">
+  <div class="form-modal">
+    <h3>✏️ Editar Archivo</h3>
+    <p style="color: #666; margin-bottom: 15px;">Corrige el nombre del archivo cargado erróneamente:</p>
+    <div class="form-group">
+      <label for="editFileName">Nombre del archivo:</label>
+      <input type="text" id="editFileName">
+    </div>
+    <div class="form-group">
+      <label for="editFileDescription">Descripción (opcional):</label>
+      <textarea id="editFileDescription"></textarea>
+    </div>
+    <div class="form-actions">
+      <button class="btn btn-cancel" onclick="closeEditModal()">Cancelar</button>
+      <button class="btn" onclick="saveEdit()">💾 Guardar Cambios</button>
+    </div>
+  </div>
+</div>
+
+<script>
+// ============ TABS NAVIGATION ============
+function showTab(tabId, tabElement) {
+  const section = tabElement.closest('.card');
+  section.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'));
+  section.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  document.getElementById(tabId).classList.add('active');
+  tabElement.classList.add('active');
+}
+
+// ============ FILE MANAGER SYSTEM ============
+const MAX_STORAGE_PER_SECTION = 5 * 1024 * 1024;
+const SECTIONS = ['carta', 'lectura', 'mapa-mental', 'contexto', 'ubicacion', 'mapa-zona', 'teologico', 'exegesis', 'material', 'cuestionarios', 'notas', 'bibliografia'];
+
+let fileData = {};
+let currentDeleteId = null;
+let currentDeleteSection = null;
+let currentLinkSection = null;
+let currentEditId = null;
+let currentEditSection = null;
+
+function loadFileData() {
+  SECTIONS.forEach(section => {
+    const saved = localStorage.getItem('files_' + section);
+    fileData[section] = saved ? JSON.parse(saved) : [];
+  });
+  SECTIONS.forEach(section => renderFileList(section));
+}
+
+function saveFileData(section) {
+  try {
+    localStorage.setItem('files_' + section, JSON.stringify(fileData[section]));
+  } catch (e) {
+    alert('⚠️ Error al guardar: almacenamiento lleno. Elimina algunos archivos.');
+  }
+}
+
+function triggerFileUpload(section, type) {
+  const input = document.getElementById('fileInput-' + section);
+  const acceptMap = {
+    'pdf': '.pdf',
+    'image': 'image/*',
+    'audio': 'audio/*',
+    'video': 'video/*'
+  };
+  input.accept = acceptMap[type] || '*/*';
+  input.dataset.expectedType = type;
+  input.click();
+}
+
+function handleFileSelect(section, event) {
+  const file = event.target.files[0];
+  if (!file) return;
+  
+  const expectedType = event.target.dataset.expectedType;
+  
+  // Check file size (max 4MB per file for localStorage)
+  if (file.size > 4 * 1024 * 1024) {
+    alert('⚠️ El archivo es demasiado grande. Máximo 4MB por archivo.');
+    return;
+  }
+  
+  const reader = new FileReader();
+  reader.onload = function(e) {
+    const fileEntry = {
+      id: Date.now(),
+      name: file.name,
+      type: expectedType,
+      mimeType: file.type,
+      size: file.size,
+      data: e.target.result,
+      description: '',
+      date: new Date().toLocaleDateString('es-ES')
+    };
+    
+    fileData[section].push(fileEntry);
+    saveFileData(section);
+    renderFileList(section);
+    alert('✅ Archivo cargado exitosamente: ' + file.name);
+  };
+  
+  reader.onerror = function() {
+    alert('❌ Error al leer el archivo.');
+  };
+  
+  reader.readAsDataURL(file);
+  event.target.value = '';
+}
+
+function renderFileList(section) {
+  const container = document.getElementById('fileList-' + section);
+  const files = fileData[section] || [];
+  
+  if (files.length === 0) {
+    container.innerHTML = '<div class="file-list-header">📋 Archivos y Links cargados:</div><div class="no-files">No hay archivos ni links cargados en esta sección</div>';
+  } else {
+    const iconMap = {
+      'pdf': '📄',
+      'image': '🖼️',
+      'audio': '🎵',
+      'video': '🎥',
+      'link': ''
+    };
+    
+    let html = '<div class="file-list-header">📋 Archivos y Links cargados (' + files.length + '):</div>';
+    files.forEach(file => {
+      const isLink = file.type === 'link';
+      
+      html += `
+        <div class="file-item">
+          <div class="file-item-info">
+            <div class="file-icon ${file.type}">${iconMap[file.type] || '📎'}</div>
+            <div class="file-details">
+              <div class="file-name">${file.name}</div>
+              ${isLink && file.url ? `<div class="file-meta" style="color: #00796b; word-break: break-all;">${file.url}</div>` : ''}
+              ${file.description ? `<div class="file-meta">${file.description}</div>` : ''}
+              <div class="file-meta">${isLink ? '🌐 Link externo' : formatFileSize(file.size)} • ${file.date} • ${file.type.toUpperCase()}</div>
+            </div>
+          </div>
+          <div class="file-actions">
+            ${isLink ? `<button class="file-btn file-btn-view" onclick="openLink('${file.url}')"> Abrir</button>` : `<button class="file-btn file-btn-view" onclick="viewFile('${section}', ${file.id})">👁️ Ver</button>`}
+            ${!isLink ? `<button class="file-btn file-btn-download" onclick="downloadFile('${section}', ${file.id})">️</button>` : ''}
+            <button class="file-btn file-btn-edit" onclick="openEditModal('${section}', ${file.id})">✏️</button>
+            <button class="file-btn file-btn-delete" onclick="openDeleteModal('${section}', ${file.id})">️</button>
+          </div>
+        </div>
+      `;
+    });
+    container.innerHTML = html;
+  }
+  
+  updateStorageInfo(section);
+}
+
+function updateStorageInfo(section) {
+  const files = fileData[section] || [];
+  const totalSize = files.filter(f => f.type !== 'link').reduce((sum, f) => sum + (f.size || 0), 0);
+  const storageEl = document.getElementById('storage-' + section);
+  const barEl = document.getElementById('storageBar-' + section);
+  
+  if (storageEl) storageEl.textContent = formatFileSize(totalSize);
+  if (barEl) {
+    const percentage = Math.min((totalSize / MAX_STORAGE_PER_SECTION) * 100, 100);
+    barEl.style.width = percentage + '%';
+  }
+}
+
+function viewFile(section, fileId) {
+  const file = fileData[section].find(f => f.id === fileId);
+  if (!file) return;
+  
+  openModal(file.type, file.data, file.name, file.mimeType);
+}
+
+function openLink(url) {
+  if (url) {
+    window.open(url, '_blank', 'noopener,noreferrer');
+  }
+}
+
+function downloadFile(section, fileId) {
+  const file = fileData[section].find(f => f.id === fileId);
+  if (!file) return;
+  
+  const link = document.createElement('a');
+  link.href = file.data;
+  link.download = file.name;
+  document.body.appendChild(link);
+  link.click();
+  document.body.removeChild(link);
+}
+
+function openModal(type, data, title, mimeType) {
+  const overlay = document.getElementById('modalOverlay');
+  const body = document.getElementById('modalBody');
+  const titleEl = document.getElementById('modalTitle');
+  
+  titleEl.textContent = title || 'Visor de Archivo';
+  
+  let content = '';
+  
+  if (type === 'pdf') {
+    // Use object tag for better iOS compatibility
+    content = `<object data="${data}" type="application/pdf" style="width: 100%; height: 70vh;"><embed src="${data}" type="application/pdf" style="width: 100%; height: 70vh;"><p>Tu navegador no soporta PDF. <a href="${data}" download="${title}">Descargar PDF</a></p></embed></object>`;
+  } else if (type === 'image') {
+    content = `<img src="${data}" alt="${title}" style="max-width: 100%; max-height: 80vh; border-radius: 8px;">`;
+  } else if (type === 'audio') {
+    content = `
+      <div style="width: 100%; padding: 30px; background: linear-gradient(135deg, #f9f3e8 0%, #fff8e1 100%); border-radius: 12px; text-align: center;">
+        <div style="font-size: 4em; margin-bottom: 20px;">🎵</div>
+        <h3 style="margin-bottom: 20px; color: #654321; word-break: break-word;">${title}</h3>
+        <audio controls autoplay playsinline style="width: 100%;">
+          <source src="${data}" ${mimeType ? 'type="' + mimeType + '"' : ''}>
+          Tu navegador no soporta audio HTML5.
+        </audio>
+      </div>
+    `;
+  } else if (type === 'video') {
+    content = `
+      <video controls autoplay playsinline style="max-width: 100%; max-height: 80vh; border-radius: 8px; background: #000;">
+        <source src="${data}" ${mimeType ? 'type="' + mimeType + '"' : ''}>
+        Tu navegador no soporta video HTML5.
+      </video>
+    `;
+  }
+  
+  body.innerHTML = content;
+  overlay.classList.add('active');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeModal(event) {
+  if (event && event.target !== event.currentTarget && !event.target.classList.contains('modal-close')) return;
+  
+  const overlay = document.getElementById('modalOverlay');
+  const body = document.getElementById('modalBody');
+  
+  overlay.classList.remove('active');
+  body.innerHTML = '';
+  document.body.style.overflow = '';
+}
+
+// ============ DELETE CONFIRMATION ============
+function openDeleteModal(section, fileId) {
+  const file = fileData[section].find(f => f.id === fileId);
+  if (!file) return;
+  
+  currentDeleteId = fileId;
+  currentDeleteSection = section;
+  
+  document.getElementById('deleteItemName').textContent = file.name;
+  document.getElementById('deleteModal').classList.add('active');
+}
+
+function closeDeleteModal() {
+  document.getElementById('deleteModal').classList.remove('active');
+  currentDeleteId = null;
+  currentDeleteSection = null;
+}
+
+function confirmDelete() {
+  if (currentDeleteSection && currentDeleteId) {
+    fileData[currentDeleteSection] = fileData[currentDeleteSection].filter(f => f.id !== currentDeleteId);
+    saveFileData(currentDeleteSection);
+    renderFileList(currentDeleteSection);
+    alert('✅ Elemento eliminado correctamente');
+  }
+  closeDeleteModal();
+}
+
+// ============ LINK MANAGEMENT ============
+function openLinkForm(section) {
+  currentLinkSection = section;
+  document.getElementById('linkTitle').value = '';
+  document.getElementById('linkUrl').value = '';
+  document.getElementById('linkDescription').value = '';
+  document.getElementById('linkModalTitle').textContent = ' Agregar Link de Consulta';
+  document.getElementById('linkSaveBtn').textContent = '💾 Guardar Link';
+  document.getElementById('linkModal').classList.add('active');
+}
+
+function closeLinkModal() {
+  document.getElementById('linkModal').classList.remove('active');
+  currentLinkSection = null;
+}
+
+function saveLink() {
+  const title = document.getElementById('linkTitle').value.trim();
+  const url = document.getElementById('linkUrl').value.trim();
+  const description = document.getElementById('linkDescription').value.trim();
+  
+  if (!title || !url) {
+    alert('⚠️ Por favor completa el título y la URL');
+    return;
+  }
+  
+  // Validate URL
+  try {
+    new URL(url);
+  } catch (e) {
+    alert('⚠️ La URL no es válida. Debe comenzar con http:// o https://');
+    return;
+  }
+  
+  const linkEntry = {
+    id: Date.now(),
+    name: title,
+    type: 'link',
+    url: url,
+    description: description,
+    date: new Date().toLocaleDateString('es-ES')
+  };
+  
+  fileData[currentLinkSection].push(linkEntry);
+  saveFileData(currentLinkSection);
+  renderFileList(currentLinkSection);
+  alert('✅ Link agregado exitosamente');
+  closeLinkModal();
+}
+
+// ============ EDIT FILE ============
+function openEditModal(section, fileId) {
+  const file = fileData[section].find(f => f.id === fileId);
+  if (!file) return;
+  
+  currentEditId = fileId;
+  currentEditSection = section;
+  
+  document.getElementById('editFileName').value = file.name;
+  document.getElementById('editFileDescription').value = file.description || '';
+  document.getElementById('editModal').classList.add('active');
+}
+
+function closeEditModal() {
+  document.getElementById('editModal').classList.remove('active');
+  currentEditId = null;
+  currentEditSection = null;
+}
+
+function saveEdit() {
+  const newName = document.getElementById('editFileName').value.trim();
+  const newDescription = document.getElementById('editFileDescription').value.trim();
+  
+  if (!newName) {
+    alert('⚠️ El nombre no puede estar vacío');
+    return;
+  }
+  
+  const file = fileData[currentEditSection].find(f => f.id === currentEditId);
+  if (file) {
+    file.name = newName;
+    file.description = newDescription;
+    saveFileData(currentEditSection);
+    renderFileList(currentEditSection);
+    alert('✅ Archivo actualizado correctamente');
+  }
+  closeEditModal();
+}
+
+// ============ PDF MANAGEMENT ============
+let pdfDocuments = [];
+
+function handlePdfUpload(event) {
+  const file = event.target.files[0];
+  if (!file) return;
+  
+  if (file.type !== 'application/pdf') {
+    alert('⚠️ Por favor selecciona un archivo PDF válido');
+    return;
+  }
+  
+  if (file.size > 10 * 1024 * 1024) {
+    alert('⚠️ El archivo es demasiado grande. Tamaño máximo: 10MB');
+    return;
+  }
+  
+  const reader = new FileReader();
+  reader.onload = function(e) {
+    const pdfData = {
+      id: Date.now(),
+      name: file.name,
+      data: e.target.result,
+      size: file.size,
+      date: new Date().toLocaleDateString('es-ES')
+    };
+    
+    pdfDocuments.push(pdfData);
+    savePdfDocuments();
+    renderPdfList();
+    alert('✅ PDF cargado exitosamente: ' + file.name);
+  };
+  
+  reader.readAsDataURL(file);
+  event.target.value = '';
+}
+
+function renderPdfList() {
+  const container = document.getElementById('pdfContainer');
+  
+  if (pdfDocuments.length === 0) {
+    container.innerHTML = '<div class="no-files"><p>📭 No hay documentos cargados aún</p><p>Carga tu primer PDF usando el botón de arriba</p></div>';
+    return;
+  }
+  
+  container.innerHTML = pdfDocuments.map(pdf => `
+    <div class="file-item">
+      <div class="file-item-info">
+        <div class="file-icon pdf">📄</div>
+        <div class="file-details">
+          <div class="file-name">${pdf.name}</div>
+          <div class="file-meta">${formatFileSize(pdf.size)} • ${pdf.date}</div>
+        </div>
+      </div>
+      <div class="file-actions">
+        <button class="file-btn file-btn-view" onclick="viewPdf(${pdf.id})">👁️ Ver</button>
+        <button class="file-btn file-btn-download" onclick="downloadPdf(${pdf.id})">⬇️</button>
+        <button class="file-btn file-btn-delete" onclick="deletePdf(${pdf.id})">️</button>
+      </div>
+    </div>
+  `).join('');
+}
+
+function viewPdf(id) {
+  const pdf = pdfDocuments.find(p => p.id === id);
+  if (pdf) {
+    // For iOS, use object tag instead of iframe for better compatibility
+    const viewer = document.getElementById('pdfViewer');
+    viewer.src = pdf.data;
+    document.getElementById('pdfViewerContainer').style.display = 'block';
+    document.getElementById('pdfViewerContainer').scrollIntoView({ behavior: 'smooth' });
+  }
+}
+
+function downloadPdf(id) {
+  const pdf = pdfDocuments.find(p => p.id === id);
+  if (pdf) {
+    const link = document.createElement('a');
+    link.href = pdf.data;
+    link.download = pdf.name;
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+  }
+}
+
+function closePdfViewer() {
+  document.getElementById('pdfViewerContainer').style.display = 'none';
+  document.getElementById('pdfViewer').src = '';
+}
+
+function deletePdf(id) {
+  if (confirm('¿Estás seguro de que deseas eliminar este documento?')) {
+    pdfDocuments = pdfDocuments.filter(p => p.id !== id);
+    savePdfDocuments();
+    renderPdfList();
+  }
+}
+
+function savePdfDocuments() {
+  try {
+    localStorage.setItem('pdfDocuments', JSON.stringify(pdfDocuments));
+  } catch (e) {
+    alert('⚠️ Error al guardar PDFs: almacenamiento lleno');
+  }
+}
+
+function loadPdfDocuments() {
+  try {
+    const saved = localStorage.getItem('pdfDocuments');
+    if (saved) {
+      pdfDocuments = JSON.parse(saved);
+      renderPdfList();
+    }
+  } catch (e) {
+    console.error('Error al cargar PDFs:', e);
+  }
+}
+
+// ============ UTILITIES ============
+function formatFileSize(bytes) {
+  if (bytes === 0) return '0 Bytes';
+  const k = 1024;
+  const sizes = ['Bytes', 'KB', 'MB', 'GB'];
+  const i = Math.floor(Math.log(bytes) / Math.log(k));
+  return Math.round(bytes / Math.pow(k, i) * 100) / 100 + ' ' + sizes[i];
+}
+
+// ============ NOTES ============
+function saveNotes() {
+  const notes = document.querySelector('.notes-area').value;
+  localStorage.setItem('filipenses_notes', notes);
+  const msg = document.getElementById('save-msg');
+  msg.style.display = 'block';
+  setTimeout(() => { msg.style.display = 'none'; }, 2000);
+}
+
+function clearNotes() {
+  if (confirm('¿Estás seguro de borrar todas las notas?')) {
+    document.querySelector('.notes-area').value = '';
+    localStorage.removeItem('filipenses_notes');
+  }
+}
+
+function exportNotes() {
+  const notes = document.querySelector('.notes-area').value;
+  if (!notes) {
+    alert('No hay notas para exportar');
+    return;
+  }
+  const blob = new Blob([notes], { type: 'text/plain' });
+  const link = document.createElement('a');
+  link.href = URL.createObjectURL(blob);
+  link.download = 'notas_filipenses.txt';
+  document.body.appendChild(link);
+  link.click();
+  document.body.removeChild(link);
+}
+
+// ============ INITIALIZATION ============
+window.addEventListener('load', function() {
+  const saved = localStorage.getItem('filipenses_notes');
+  if (saved) document.querySelector('.notes-area').value = saved;
+  loadFileData();
+  loadPdfDocuments();
+  
+  // Load default map images
+  loadImages();
+});
+
+// Close modals with Escape key
+document.addEventListener('keydown', function(e) {
+  if (e.key === 'Escape') {
+    closeModal();
+    closeDeleteModal();
+    closeLinkModal();
+    closeEditModal();
+  }
+});
+
+// Load default images
+function loadImages() {
+  const defaultMap = 'data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iODAwIiBoZWlnaHQ9IjQwMCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48cmVjdCB3aWR0aD0iODAwIiBoZWlnaHQ9IjQwMCIgZmlsbD0iI2QyYjQ4YyIvPjx0ZXh0IHg9IjQwMCIgeT0iMjAwIiBmb250LWZhbWlseT0iQXJpYWwiIGZvbnQtc2l6ZT0iMjQiIGZpbGw9IiM2NTQzMjEiIHRleHQtYW5jaG9yPSJtaWRkbGUiPk1hcGEgZGUgRmlsaXBvczwvdGV4dD48L3N2Zz4=';
+  
+  ['map-egnatia', 'map-egnatia-2'].forEach(id => {
+    const img = document.getElementById(id);
+    if (img && !img.src) {
+      img.src = defaultMap;
+    }
+  });
+}
+
+// Prevent double-tap zoom on iOS
+let lastTouchEnd = 0;
+document.addEventListener('touchend', function(event) {
+  const now = (new Date()).getTime();
+  if (now - lastTouchEnd <= 300) {
+    event.preventDefault();
+  }
+  lastTouchEnd = now;
+}, false);
+
+// Smooth scroll for nav links
+document.querySelectorAll('.nav a').forEach(link => {
+  link.addEventListener('click', function(e) {
+    e.preventDefault();
+    const targetId = this.getAttribute('href').substring(1);
+    const target = document.getElementById(targetId);
+    if (target) {
+      target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  });
+});
+</script>
+
+</body>
+</html>
+
